@@ -400,7 +400,7 @@ classDiagram
     Printer <|-- PrinterImpl : implements
     DepositSlot <|-- DepositSlotImpl : implements
 
-    BankService <|-- AbstractBankService : implements
+    AbstractBankService ..|> BankService
     AbstractBankService <|-- ChaseBankService : extends
     AbstractBankService <|-- WellsFargoBankService : extends
 
@@ -495,13 +495,13 @@ graph TB
     
     ATM --> ATMContext
     ATMContext --> BankService
-    BankService <|-- AbstractBank
-    AbstractBank <|-- ChaseBank
-    AbstractBank <|-- WellsFargo
-    AbstractBank <|-- CustomBank
+    AbstractBank -->|implements| BankService
+    ChaseBank -->|extends| AbstractBank
+    WellsFargo -->|extends| AbstractBank
+    CustomBank -->|extends| AbstractBank
     
     BankService --> Account
-    Account <|-- AccountImpl
+    AccountImpl -->|implements| Account
     AccountImpl --> Transaction
     
     classDef interface fill:#e1f5fe
@@ -595,7 +595,8 @@ src/main/java/atm/
 │   └── WellsFargoBankService.java
 ├── ATM.java            # Main ATM orchestrator
 ├── ATMFactory.java     # Factory for creating ATMs
-└── ATMExample.java     # Usage examples and demos
+├── ATMDemo.java        # Feature demo (concise)
+└── ATMCompleteDemo.java# Comprehensive feature demo
 ```
 
 ## 🎯 Key Features
@@ -775,12 +776,12 @@ ATM newBankATM = ATMFactory.createCustomATM("ATM003", "New Location", new NewBan
 
 ## 🧪 Testing
 
-Run the example to see the system in action:
+Run a demo to see the system in action:
 
 ```bash
 cd src/main/java
 javac atm/*.java atm/*/*.java
-java atm.ATMExample
+java atm.ATMDemo   # or: java atm.ATMCompleteDemo
 ```
 
 ## 📋 Requirements Fulfilled
